@@ -21,3 +21,4 @@ class TicketToRide:
 
             # TODO: Update load_map_data to load the tracks into your graph
             # Use the example for cities above, and open game_city_locations.json to see the fields for "tracks"
+            # IMPORTANT: TicketToRide is an undirected graph, so add edges accordingly!
