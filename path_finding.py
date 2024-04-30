@@ -16,7 +16,7 @@ class RouteInfo:
 # TODO: Implement the methods on the PathFinder class using an underlying graph representation
 # of your choice. Feel free to use your graph classes from the practice exercises; copy the appropriate
 # files into your project and import the classes at the top of this file.
-
+# NOTE: You can assume that graphs are directed
 class PathFinder:
     def __init__(self) -> None:
         pass
