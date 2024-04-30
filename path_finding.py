@@ -16,11 +16,13 @@ class RouteInfo:
 # TODO: Implement the methods on the PathFinder class using an underlying graph representation
 # of your choice. Feel free to use your graph classes from the practice exercises; copy the appropriate
 # files into your project and import the classes at the top of this file.
+
 class PathFinder:
     def __init__(self) -> None:
         pass
 
     # TODO: adds an edge to the graph, using a the id of the start node and id of the finish node
+    # NOTE: You can assume that graphs are directed and do not have to add multiple edges here (extra edges should be added by the caller)
     def add_edge(self, start_id: int, finish_id:int , cost: float) -> None:
         pass
 
@@ -31,6 +33,6 @@ class PathFinder:
 
     # TODO: calculates the minimum path using the id of the start city and id of the destination city, using A*
     # Returns a RouteInfo object that contains the edges for the route.  See RouteInfo above for attributes
-    # Note: This implementation should use A*.  Tests that should pass 
+    # Note: This implementation must use A* to get full credit. 
     def get_minimum_path(self, start_city_id: int, destination_id:int ) -> RouteInfo:
         pass
