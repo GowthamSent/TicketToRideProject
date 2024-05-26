@@ -18,7 +18,14 @@ class TicketToRide:
             path_data = json.loads(file_data.read())
             for node in path_data["cities"]:
                 self.path_finder.add_node(node["id"], node["name"], node["location"])
+            for edge in path_data["tracks"]:
+                self.path_finder.add_edge(self.path_finder.name_id[edge["city_1"]], self.path_finder.name_id[edge["city_2"]], edge["distance"])
+                self.path_finder.add_edge(self.path_finder.name_id[edge["city_2"]], self.path_finder.name_id[edge["city_1"]], edge["distance"])
 
             # TODO: Update load_map_data to load the tracks into your graph
             # Use the example for cities above, and open game_city_locations.json to see the fields for "tracks"
             # IMPORTANT: TicketToRide is an undirected graph, so add edges accordingly!
+
+# p=PathFinder()
+# print(p.calculate_triangular_distance((4,0), (0,3)))
+# print(p.list_to_route([1,2,3]))
