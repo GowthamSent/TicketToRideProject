@@ -39,6 +39,9 @@ class PathFinder:
             answer_set.add(self.name_id[edges.finish])
         return answer_set
 
+    def get_edges(self, id:int) -> Set[Edge]:
+        return self.id_adjacent_nodes[id]
+
     # TODO: adds an edge to the graph, using a the id of the start node and id of the finish node
     # NOTE: You can assume that graphs are directed and do not have to add multiple edges here (extra edges should be added by the caller)
     def add_edge(self, start_id: int, finish_id:int , cost: float) -> None:
