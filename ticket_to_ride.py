@@ -2,7 +2,7 @@ import json
 import math
 from typing import List, Set, Tuple, Dict
 
-from path_finding import PathFinder, RouteInfo
+from path_finding import PathFinder, RouteInfo 
 
 
 class TicketToRide:
@@ -30,7 +30,7 @@ class TicketToRide:
             # Use the example for cities above, and open game_city_locations.json to see the fields for "tracks"
             # IMPORTANT: TicketToRide is an undirected graph, so add edges accordingly!
 
-# p=PathFinder()
+p=PathFinder()
 # print(p.calculate_triangular_distance((4,0), (0,3)))
 # r=dict()
 # r['a']='b'
@@ -40,3 +40,8 @@ t_t_r=TicketToRide()
 route=t_t_r.get_minimum_path_for_ticket(33, 15)
 print(route.route_ids)
 print(route.cost)
+# print(f"hd: {t_t_r.path_finder.calculate_triangular_distance(t_t_r.path_finder.id_location[30], t_t_r.path_finder.id_location[32])}")
+# a={1,2,3}
+# b={1,2,3}
+#saint marie to montreal: overall cost 5
+#saint marie to toronto: 2+2.7170756338387037

@@ -56,8 +56,8 @@ class PathFinder:
     
 
     def calculate_triangular_distance(self, location1, location2):
-        x_s=(location1[0]-location2[0])**2
-        y_s=(location1[1]-location2[1])**2
+        x_s=math.pow((location1[0]-location2[0]),2)
+        y_s=math.pow((location1[1]-location2[1]),2)
         return sqrt(x_s+y_s)
 
 
@@ -72,7 +72,7 @@ class PathFinder:
         all_nodes=self.get_nodes()
         visited_nodes_target=len(all_nodes)
         visited:Set=set()
-        visited.add(start_city_id)
+        # visited.add(start_city_id)
         path=list()
         edge_pq=PriorityQueue()
         edge_pq.enqueue(0, start_city_id)
@@ -84,19 +84,22 @@ class PathFinder:
                 node_costs.setdefault(nodes, None)
 
         cur_node=-10000000
-        while(cur_node!=destination_id) and not edge_pq.is_empty():
+        while(cur_node!=destination_id):
             cur_node=edge_pq.dequeue()
             cur_cost=node_costs[cur_node]
             for neighbor_edge in self.get_edges(cur_node):
-                if (neighbor_edge.finish not in visited) and (node_costs[neighbor_edge.finish]==None or cur_cost+neighbor_edge.weight<node_costs[neighbor_edge.finish]):
+                if (neighbor_edge.finish not in visited) and ((node_costs[neighbor_edge.finish]==None) or (cur_cost+neighbor_edge.weight+self.calculate_triangular_distance(self.id_location[neighbor_edge.finish], self.id_location[destination_id])<node_costs[neighbor_edge.finish])):
                     edge_pq.enqueue(neighbor_edge.weight+self.calculate_triangular_distance(self.id_location[neighbor_edge.finish], self.id_location[destination_id]), neighbor_edge.finish)
                     node_costs[neighbor_edge.finish]=cur_cost+neighbor_edge.weight
                     visited.add(cur_node)
                     if cur_node not in path:
                         path.append(cur_node)
+                    print(f"visited: {visited}")
+                    print(f"path: {path}")
+                    print()
 
-        if cur_node==destination_id: #if cur_node==destination_id, we have reached destination! This means we have found shortest routes
-            path.append(destination_id) #and we have to do it outside the while loop as the loop breaks immediately
+        # if cur_node==destination_id: #if cur_node==destination_id, we have reached destination! This means we have found shortest routes
+        #     path.append(destination_id) #and we have to do it outside the while loop as the loop breaks immediately
 
             # print(f"current node: {cur_node}")
             # for pqo in edge_pq.heap[1:]:
