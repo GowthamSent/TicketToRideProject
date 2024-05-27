@@ -1,6 +1,8 @@
 import json
 import math
 from typing import Dict, List, Set, Tuple
+import bus_stops.txt
+import bus_edges.txt
 
 from path_finding import PathFinder, RouteInfo
 
