@@ -1,7 +1,6 @@
 import json
 import math
 from typing import List, Set, Tuple, Dict
-import game_city_locations
 from path_finding import PathFinder, RouteInfo 
 
 
