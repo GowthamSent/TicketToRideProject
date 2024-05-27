@@ -16,7 +16,7 @@ class TicketToRide:
 
     
     def _load_map_data(self):
-        with open("game_city_locations.json", "r", encoding="utf-8") as file_data:
+        with open('game_city_locations.json', "r", encoding="utf-8") as file_data:
             path_data = json.loads(file_data.read())
             for node in path_data["cities"]:
                 self.path_finder.add_node(node["id"], node["name"], node["location"])
