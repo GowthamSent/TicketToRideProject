@@ -37,7 +37,7 @@ p=PathFinder()
 # r['b']='c'
 # print(p.dict_to_routes(r))
 t_t_r=TicketToRide()
-route=t_t_r.get_minimum_path_for_ticket(33, 15)
+route=t_t_r.get_minimum_path_for_ticket(8, 13)
 print(route.route_ids)
 print(route.cost)
 # print(f"hd: {t_t_r.path_finder.calculate_triangular_distance(t_t_r.path_finder.id_location[30], t_t_r.path_finder.id_location[32])}")
