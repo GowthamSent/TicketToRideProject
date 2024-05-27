@@ -3,7 +3,7 @@ from typing import Set
 
 
 class Edge:
-    def __init__(self, start, finish, weight) -> None:
+    def __init__(self, start:int, finish:int, weight:int) -> None:
         self.start = start
         self.finish = finish
         self.weight = weight
