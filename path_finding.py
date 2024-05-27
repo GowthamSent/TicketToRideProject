@@ -4,6 +4,7 @@ from typing import Dict, List, Set, Tuple
 from priority_queue import PriorityQueue
 from graph_base_class import Edge
 
+#start
 # You do not need to change this class.  It is used as the return type for get_minimum_path
 class RouteInfo:
     def __init__(self, 
@@ -80,7 +81,7 @@ class PathFinder:
         edge_pq.enqueue(0, start_city_id)
         node_costs:Dict[int, int]=dict()
         for nodes in all_nodes:
-            if nodes==start:
+            if nodes==start_city_id:
                 node_costs.setdefault(nodes, 0)
             else:
                 node_costs.setdefault(nodes, None)
