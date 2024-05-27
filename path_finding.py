@@ -41,7 +41,7 @@ class PathFinder:
     # TODO: adds an edge to the graph, using a the id of the start node and id of the finish node
     # NOTE: You can assume that graphs are directed and do not have to add multiple edges here (extra edges should be added by the caller)
     def add_edge(self, start_id: int, finish_id:int , cost: float) -> None:
-        self.id_adjacent_nodes[start_id].add(Edge(self.id_name[start_id], self.id_name[finish_id], weight))
+        self.id_adjacent_nodes[start_id].add(Edge(self.id_name[start_id], self.id_name[finish_id], cost))
 
     # TODO: adds a node to the graph, passing in the id, friendly name, and location of the node.
     # location is a tuple with the x and y coordinates of the location
@@ -101,7 +101,7 @@ class PathFinder:
         path_of_names=list()
         for i_d in path:
             path_of_names.append(self.id_name[i_d])
-            
+
         return RouteInfo(self.list_to_route(path_of_names), self.list_to_route(path), node_costs[destination_id])
 
     def list_to_route(self, list_i):
