@@ -70,7 +70,7 @@ class PathFinder:
     # Returns a RouteInfo object that contains the edges for the route.  See RouteInfo above for attributes
     # Note: This implementation must use A* to get full credit. 
     def get_minimum_path(self, start_city_id: int, destination_id:int ) -> RouteInfo:
-        all_nodes=graph.get_nodes()
+        all_nodes=self.get_nodes()
         visited_nodes_target=len(all_nodes)
         visited:Set=set()
         visited.add(start_city_id)
@@ -88,7 +88,7 @@ class PathFinder:
         while(len(visited)<visited_nodes_target) and not edge_pq.is_empty():
             cur_node=edge_pq.dequeue()
             cur_cost=node_costs[cur_node]
-            for neighbor_edge in graph.get_edges(cur_node):
+            for neighbor_edge in self.get_edges(cur_node):
                 if (neighbor_edge.finish not in visited) and (node_costs[neighbor_edge.finish]==None or cur_cost+neighbor_edge.weight<node_costs[neighbor_edge.finish]):
                     edge_pq.enqueue(neighbor_edge.weight+self.calculate_triangular_distance(self.name_location[neighbor_edge.finish], self.id_location[destination_id]), self.name_id[neighbor_edge.finish])
                     node_costs[neighbor_edge.finish]=cur_cost+neighbor_edge.weight
