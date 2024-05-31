@@ -68,35 +68,38 @@ class PathFinder:
     # TODO: calculates the minimum path using the id of the start city and id of the destination city, using A*
     # Returns a RouteInfo object that contains the edges for the route.  See RouteInfo above for attributes
     # Note: This implementation must use A* to get full credit. 
-    def get_minimum_path(self, start_city_id: int, destination_id:int ) -> RouteInfo:
+    def get_minimum_path(self, start_city_id: int, destination_id:int) -> RouteInfo:
         all_nodes=self.get_nodes()
-        visited_nodes_target=len(all_nodes)
+        # visited_nodes_target=len(all_nodes)
         visited:Set=set()
         # visited.add(start_city_id)
         path=list()
         edge_pq=PriorityQueue()
         edge_pq.enqueue(0, start_city_id)
         node_costs:Dict[int, int]=dict()
+        prev_node:Dict[int, int]=dict()
         for nodes in all_nodes:
             if nodes==start_city_id:
                 node_costs.setdefault(nodes, 0)
             else:
                 node_costs.setdefault(nodes, None)
 
-        cur_node=-10000000
+        cur_node=None
         while(cur_node!=destination_id):
             cur_node=edge_pq.dequeue()
             cur_cost=node_costs[cur_node]
             for neighbor_edge in self.get_edges(cur_node):
-                if (neighbor_edge.finish not in visited) and ((node_costs[neighbor_edge.finish]==None) or (cur_cost+neighbor_edge.weight+self.calculate_triangular_distance(self.id_location[neighbor_edge.finish], self.id_location[destination_id])<node_costs[neighbor_edge.finish])):
+                if (neighbor_edge.finish not in visited) and ((node_costs[neighbor_edge.finish]==None) or (cur_cost+neighbor_edge.weight<node_costs[neighbor_edge.finish])):
                     edge_pq.enqueue(neighbor_edge.weight+self.calculate_triangular_distance(self.id_location[neighbor_edge.finish], self.id_location[destination_id]), neighbor_edge.finish)
                     node_costs[neighbor_edge.finish]=cur_cost+neighbor_edge.weight
-                    visited.add(cur_node)
-                    if cur_node not in path:
-                        path.append(cur_node)
-                    print(f"visited: {visited}")
-                    print(f"path: {path}")
-                    print()
+                    prev_node[neighbor_edge.finish]=cur_node
+
+            visited.add(cur_node)
+                    # if cur_node not in path:
+                    #     path.append(cur_node)
+            print(f"visited: {visited}")
+            # print(f"path: {path}")
+            print()
 
         # if cur_node==destination_id: #if cur_node==destination_id, we have reached destination! This means we have found shortest routes
         #     path.append(destination_id) #and we have to do it outside the while loop as the loop breaks immediately
@@ -105,18 +108,18 @@ class PathFinder:
             # for pqo in edge_pq.heap[1:]:
             #     print(pqo)
             # print() w
-        path_of_names=list()
-        for m in path:
-            path_of_names.append(self.id_name[m])
+        path_of_names=dict()
+        for key, value in prev_node.items():
+            path_of_names[key]=value
 
-        return RouteInfo(self.list_to_route(path_of_names), self.list_to_route(path), node_costs[destination_id])
+        return RouteInfo(self.dict_to_route(path_of_names, start_city_id, destination_id), self.dict_to_route(prev_node, start_city_id, destination_id), node_costs[destination_id])
 
-    def list_to_route(self, list_i):
+    def dict_to_route(self, dict_i, start, finish):
         w_list=list()
         index=0
-        while(index+1<=len(list_i)-1):
-            w_list.append((list_i[index],list_i[index+1]))
-            index+=1
+        while finish!=start:
+            w_list.append((finish, dict_i[finish]))
+            finish=dict_i[finish]
         return w_list
 
     # def dict_to_routes(self, dict_y):

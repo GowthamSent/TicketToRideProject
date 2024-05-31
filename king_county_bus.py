@@ -19,6 +19,7 @@ class KingCountyBus:
             edges = json.loads(edge_file.read())
             for edge in edges:
                 self.finder.add_edge(int(edge["Start"]), int(edge["Finish"]), int(edge["Distance"]))
+                # self.finder.add_edge(int(edge["Finish"]), int(edge["Start"]), int(edge["Distance"]))
 
     def get_minimum_path_for_ticket(self, start:int , finish: int) -> RouteInfo:
         return self.finder.get_minimum_path(start, finish)

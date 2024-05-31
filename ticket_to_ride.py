@@ -29,18 +29,19 @@ class TicketToRide:
             # Use the example for cities above, and open game_city_locations.json to see the fields for "tracks"
             # IMPORTANT: TicketToRide is an undirected graph, so add edges accordingly!
 
-p=PathFinder()
+# p=PathFinder()
 # print(p.calculate_triangular_distance((4,0), (0,3)))
 # r=dict()
 # r['a']='b'
 # r['b']='c'
 # print(p.dict_to_routes(r))
-t_t_r=TicketToRide()
-route=t_t_r.get_minimum_path_for_ticket(8, 13)
-print(route.route_ids)
-print(route.cost)
-# print(f"hd: {t_t_r.path_finder.calculate_triangular_distance(t_t_r.path_finder.id_location[30], t_t_r.path_finder.id_location[32])}")
+# t_t_r=TicketToRide()
+# route=t_t_r.get_minimum_path_for_ticket(6, 16)
+# print(route.route_ids)
+# print(route.cost)
+# print(f"hd: {t_t_r.path_finder.calculate_triangular_distance(t_t_r.path_finder.id_location[2], t_t_r.path_finder.id_location[15])}")
 # a={1,2,3}
 # b={1,2,3}
 #saint marie to montreal: overall cost 5
 #saint marie to toronto: 2+2.7170756338387037
+# print(p.list_to_route([1,2,3,4,5]))
