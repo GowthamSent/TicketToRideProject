@@ -97,7 +97,7 @@ class PathFinder:
             visited.add(cur_node)
                     # if cur_node not in path:
                     #     path.append(cur_node)
-            print(f"visited: {visited}")
+            # print(f"visited: {visited}")
             # print(f"path: {path}")
             print()
 
