@@ -99,7 +99,7 @@ class PathFinder:
                     #     path.append(cur_node)
             # print(f"visited: {visited}")
             # print(f"path: {path}")
-            print()
+            # print()
 
         # if cur_node==destination_id: #if cur_node==destination_id, we have reached destination! This means we have found shortest routes
         #     path.append(destination_id) #and we have to do it outside the while loop as the loop breaks immediately
