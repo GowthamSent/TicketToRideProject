@@ -31,7 +31,6 @@ class TicketToRide:
 
 # p=PathFinder()
 # print(p.calculate_triangular_distance((4,0), (0,3)))
-# r=dict()
 # r['a']='b'
 # r['b']='c'
 # print(p.dict_to_routes(r))
