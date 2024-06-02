@@ -27,3 +27,8 @@ class RoadTrip:
 
     def get_minimum_path_for_ticket(self, start:int , finish:int) -> RouteInfo:
         return self.finder.get_minimum_path(start, finish)
+
+# r_t=RoadTrip()
+# route=r_t.get_minimum_path_for_ticket(110817474, 512051128)
+# print(route.route_ids)
+# print(route.cost)

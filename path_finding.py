@@ -108,13 +108,14 @@ class PathFinder:
             # for pqo in edge_pq.heap[1:]:
             #     print(pqo)
             # print() w
-        path_of_names=dict()
-        for key, value in prev_node.items():
-            path_of_names[self.id_name[key]]=self.id_name[value]
-        print(f"{start_city_id} to {destination_id}: ")
-        print(path_of_names)
-        print()
-        return RouteInfo(self.dict_to_route(path_of_names, self.id_name[start_city_id], self.id_name[destination_id]), self.dict_to_route(prev_node, start_city_id, destination_id), node_costs[destination_id])
+        # path_of_names=dict()
+        # for key, value in prev_node.items():
+        #     path_of_names[self.id_name[key]]=self.id_name[value]
+        # print(f"{start_city_id} to {destination_id}: ")
+        # print(path_of_names)
+        # print()
+        id_final=self.dict_to_route(prev_node, start_city_id, destination_id)
+        return RouteInfo([(self.id_name[start], self.id_name[finish]) for start, finish in id_final], id_final, node_costs[destination_id])
 
     def dict_to_route(self, dict_i, start, finish):
         route = list()
