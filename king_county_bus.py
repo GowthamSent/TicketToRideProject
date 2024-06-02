@@ -25,6 +25,6 @@ class KingCountyBus:
         return self.finder.get_minimum_path(start, finish)
 
 # kcb=KingCountyBus()
-# route_info = kcb.get_minimum_path_for_ticket(8759,3804)
+# route_info = kcb.get_minimum_path_for_ticket(67330,45191)
 # print(route_info.route_ids)
 # print(route_info.cost)

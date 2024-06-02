@@ -15,7 +15,7 @@ class RouteInfo:
         self.route = route
         self.route_ids = route_ids
         self.cost = cost
-        # self.path=path #for testing purposes
+        # self.dictionary_r=dictionary_r #for testing purposes
 
 # TODO: Implement the methods on the PathFinder class using an underlying graph representation
 # of your choice. Feel free to use your graph classes from the practice exercises; copy the appropriate
@@ -110,17 +110,19 @@ class PathFinder:
             # print() w
         path_of_names=dict()
         for key, value in prev_node.items():
-            path_of_names[key]=value
+            path_of_names[self.id_name[key]]=self.id_name[value]
 
-        return RouteInfo(self.dict_to_route(path_of_names, start_city_id, destination_id), self.dict_to_route(prev_node, start_city_id, destination_id), node_costs[destination_id])
+        return RouteInfo(self.dict_to_route(path_of_names, self.id_name[start_city_id], self.id_name[destination_id]), self.dict_to_route(prev_node, start_city_id, destination_id), node_costs[destination_id])
 
     def dict_to_route(self, dict_i, start, finish):
         w_list=list()
-        index=0
         while finish!=start:
             w_list.append((finish, dict_i[finish]))
             finish=dict_i[finish]
-        return w_list
+        y_list=list()
+        for index in range(len(w_list)-1, -1, -1):
+            y_list.append((w_list[index][1], w_list[index][0]))
+        return y_list
 
     # def dict_to_routes(self, dict_y):
     #     w_list=list()

@@ -25,3 +25,7 @@ class ChicagoMetro:
 
     def get_minimum_path_for_ticket(self, start:int , finish:int) -> RouteInfo:
         return self.finder.get_minimum_path(start, finish)
+
+# c=ChicagoMetro()
+# route=c.get_minimum_path_for_ticket(8759, 15563)
+# print(route.route_ids)
