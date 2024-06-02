@@ -118,12 +118,12 @@ class PathFinder:
         return RouteInfo([(self.id_name[start], self.id_name[finish]) for start, finish in id_final], id_final, node_costs[destination_id])
 
     def dict_to_route(self, dict_i, start, finish):
-        route = list()
+        w_list = list()
         while finish != start:
-            route.append((finish, dict_i[finish]))
+            w_list.append((finish, dict_i[finish]))
             finish = dict_i[finish]
-        route.reverse()  # Reverse the list order
-        return [(b, a) for a, b in route]  # Reverse the order of individual tuples
+        # route.reverse()  # Reverse the list order
+        return w_list # Reverse the order of individual tuples
 
     # def dict_to_routes(self, dict_y):
     #     w_list=list()
