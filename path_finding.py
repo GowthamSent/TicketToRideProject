@@ -90,7 +90,7 @@ class PathFinder:
             cur_cost=node_costs[cur_node]
             for neighbor_edge in self.get_edges(cur_node):
                 if (neighbor_edge.finish not in visited) and ((node_costs[neighbor_edge.finish]==None) or (cur_cost+neighbor_edge.weight<node_costs[neighbor_edge.finish])):
-                    edge_pq.enqueue(neighbor_edge.weight+self.calculate_triangular_distance(self.id_location[neighbor_edge.finish], self.id_location[destination_id]), neighbor_edge.finish)
+                    edge_pq.enqueue(cur_cost+neighbor_edge.weight+self.calculate_triangular_distance(self.id_location[neighbor_edge.finish], self.id_location[destination_id]), neighbor_edge.finish)
                     node_costs[neighbor_edge.finish]=cur_cost+neighbor_edge.weight
                     prev_node[neighbor_edge.finish]=cur_node
 
@@ -118,12 +118,12 @@ class PathFinder:
         return RouteInfo([(self.id_name[start], self.id_name[finish]) for start, finish in id_final], id_final, node_costs[destination_id])
 
     def dict_to_route(self, dict_i, start, finish):
-        w_list = list()
+        route = list()
         while finish != start:
-            w_list.append((finish, dict_i[finish]))
+            route.append((finish, dict_i[finish]))
             finish = dict_i[finish]
-        # route.reverse()  # Reverse the list order
-        return w_list # Reverse the order of individual tuples
+        route.reverse()  # Reverse the list order
+        return [(f, s) for s, f in route]  # Reverse the order of individual tuples
 
     # def dict_to_routes(self, dict_y):
     #     w_list=list()

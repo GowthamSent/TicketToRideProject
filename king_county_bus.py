@@ -26,5 +26,6 @@ class KingCountyBus:
 
 # kcb=KingCountyBus()
 # route_info = kcb.get_minimum_path_for_ticket(67330,99431)
-# print(route_info.route)
+# for r in route_info.route: 
+#     print(r)
 # print(route_info.cost)

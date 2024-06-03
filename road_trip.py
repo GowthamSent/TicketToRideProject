@@ -30,5 +30,6 @@ class RoadTrip:
 
 # r_t=RoadTrip()
 # route=r_t.get_minimum_path_for_ticket(110817474, 512051128)
-# print(route.route_ids)
+# for ri in route.route_ids:
+#     print(ri)
 # print(route.cost)
