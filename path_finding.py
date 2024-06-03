@@ -24,11 +24,8 @@ class RouteInfo:
 class PathFinder:
     def __init__(self) -> None:
         self.id_name=dict()
-        # self.name_id=dict()
         self.id_location=dict()
-        # self.location_id=dict()
         self.id_adjacent_nodes=dict()
-        # self.name_location=dict()
 
     # Gets a set of the ids of all nodes in the graph
     def get_nodes(self) -> Set[any]:
@@ -47,10 +44,7 @@ class PathFinder:
     def add_node(self, id: int, name: str, location: Tuple[float, float]) -> None:
         self.id_name.setdefault(id, name)
         self.id_location.setdefault(id, location)
-        # self.name_id.setdefault(name, id)
-        # self.location_id.setdefault(location, id)
         self.id_adjacent_nodes.setdefault(id, set())
-        # self.name_location.setdefault(name,location)
 
 
     
