@@ -67,7 +67,7 @@ class PathFinder:
         # visited_nodes_target=len(all_nodes)
         visited:Set=set()
         # visited.add(start_city_id)
-        path=list()
+        # path=list()
         edge_pq=PriorityQueue()
         edge_pq.enqueue(0, start_city_id)
         node_costs:Dict[int, int]=dict()
